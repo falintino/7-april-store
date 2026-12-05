@@ -48,6 +48,7 @@ type Customer = {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
   const [isMenuOpen, setIsMenuOpen] =
     useState(false);
@@ -112,14 +113,14 @@ export default function Navbar() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#030712]/95 backdrop-blur-xl">
+    <header className={`sticky top-0 z-50 border-b backdrop-blur-xl ${isHome ? "border-red-300/15 bg-[#251312]/95" : "border-white/10 bg-[#030712]/95"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6">
         <Link
           href="/"
           onClick={closeMenu}
           className="flex items-center gap-3"
         >
-          <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-[#030712] shadow-lg shadow-blue-600/30 ring-1 ring-blue-500/40">
+          <div className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl shadow-lg ring-1 ${isHome ? "bg-[#251312] shadow-red-950/40 ring-red-400/30" : "bg-[#030712] shadow-blue-600/30 ring-blue-500/40"}`}>
             <img
               src="/7a-neon-logo.jpg"
               alt="Logo 7A"
@@ -131,11 +132,11 @@ export default function Navbar() {
 
           <div>
             <h1 className="text-sm font-bold text-white sm:text-base">
-              7 April Store <span className="text-blue-400">×</span> Store Falintino
+              {isHome ? "Store Falintino" : <>7 April Store <span className="text-blue-400">×</span> Store Falintino</>}
             </h1>
 
             <p className="text-xs text-slate-400">
-              Kolaborasi Top Up Game
+              {isHome ? "Toko Produk Digital Independen" : "Kolaborasi Top Up Game"}
             </p>
           </div>
         </Link>
@@ -147,7 +148,7 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className="text-sm text-slate-300 transition hover:text-blue-500"
+                className={`text-sm text-slate-300 transition ${isHome ? "hover:text-orange-300" : "hover:text-blue-500"}`}
               >
                 {item.label}
               </Link>
@@ -179,7 +180,7 @@ export default function Navbar() {
             <Link
               href="/profil"
               onClick={closeMenu}
-              className="hidden max-w-40 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 md:inline-flex"
+              className={`hidden max-w-40 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition md:inline-flex ${isHome ? "bg-orange-600 hover:bg-orange-500" : "bg-blue-600 hover:bg-blue-500"}`}
             >
               <User size={17} />
 
@@ -192,7 +193,7 @@ export default function Navbar() {
               <Link
                 href="/login"
                 onClick={closeMenu}
-                className="hidden rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 md:inline-flex"
+                className={`hidden rounded-xl px-6 py-2.5 text-sm font-bold text-white transition md:inline-flex ${isHome ? "bg-orange-600 hover:bg-orange-500" : "bg-blue-600 hover:bg-blue-500"}`}
               >
                 Login
               </Link>
