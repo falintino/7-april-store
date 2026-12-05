@@ -47,7 +47,7 @@ const ownerPress = [
 
 export default function Home() {
   return (
-    <main className="bg-[#17090d]">
+    <div className="bg-[#17090d]">
       <HomepageShowcase />
 
       <section className="border-t border-white/10 bg-[#17090d] py-14 sm:py-16">
@@ -105,6 +105,6 @@ export default function Home() {
       </section>
 
       <SiteFooter />
-    </main>
+    </div>
   );
 }
